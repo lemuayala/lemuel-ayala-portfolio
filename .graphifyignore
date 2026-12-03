@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/
+*.png
+*.pdf
+pnpm-lock.yaml
+graphify-out/
