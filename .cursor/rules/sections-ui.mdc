@@ -1,13 +1,14 @@
 ---
-description: Patrones UI en componentes React del portfolio
-globs: src/components/**/*.{tsx,ts}
+description: Patrones UI en los componentes del portfolio
+globs: src/components/**/*.{astro,tsx,ts}
 alwaysApply: false
 ---
 
 # Componentes — UI
 
-- Reutilizar utilidades globales en [`src/index.css`](src/index.css): `glass-panel`, `glass-pill`, `glass-nav`, `siri-glow`, `hover-glow`, `grid-pattern`.
-- **Reveal:** [`RevealOnScroll`](src/components/RevealOnScroll.tsx) anima con clase `.reveal` / `.visible` y **opacity** en el contenedor; evitar montar widgets que fallen dentro de capas con opacity 0 (p. ej. reCAPTCHA se montó fuera del reveal).
-- **Proyectos:** previews desde `project.preview` en i18n → rutas bajo `public/` (p. ej. `previews/foo.png`). Hover zoom solo si hay imagen; mockup sin preview usa estilos light/dark y borde Siri.
-- **Cursor:** [`CursorGlow`](src/components/CursorGlow.tsx) solo escritorio fino; no romper `cursor-lumos` en body.
-- Mantener coherencia dark/light en nuevos bloques (texto `text-zinc-*`, fondos semitransparentes).
+- Utilidades globales en [`src/styles/global.css`](src/styles/global.css): `display`, `eyebrow`, `btn btn-solid`, `btn btn-ghost`, `link`, `siri-glow`, `photo-zoom`.
+- **Entradas:** clase `reveal` (sube, crece y se aclara) y el componente [`RevealWords`](src/components/ui/RevealWords.astro) para títulos (palabra por palabra; `*texto*` va en acento). Escalonar con `style="--d: 90ms"`. El observador compartido está en [`src/scripts/motion.ts`](src/scripts/motion.ts).
+- **Scroll:** `data-scroll-scene="hero|through"` escribe `--p` (0 → 1); el CSS lo traduce en movimiento.
+- **Curvas:** `var(--ease-out-expo)` para casi todo y `var(--ease-spring)` para los «pop». Nada de `will-change` permanente.
+- **Accesibilidad:** todo debe verse sin JS y con «reducir movimiento»; íconos decorativos con `aria-hidden`; enlaces externos con aviso para lectores de pantalla; formularios con `<label>`.
+- **Imágenes:** `<Image>` de `astro:assets` desde `src/assets/` (WebP, medidas, `loading="lazy"`).

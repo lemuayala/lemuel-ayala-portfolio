@@ -1,29 +1,22 @@
 ---
 name: portfolio-deploy
-description: Despliegue GitHub Pages vs Vercel, base de Vite y script gh-pages. Usar cuando hablen de publicar el portfolio, rutas rotas o assets 404.
+description: Despliegue del portfolio en GitHub Pages con dominio propio. Usar cuando hablen de publicar el portfolio, rutas rotas o assets 404.
 ---
 
 # Skill: despliegue del portfolio
 
-## Base de assets
+## Cómo se publica
 
-[`vite.config.ts`](vite.config.ts):
-
-- Si `process.env.VERCEL` (inyectado en build en Vercel) existe → `base: '/'`.
-- Si no → `base: '/lemuel-ayala-portfolio/'` para GitHub Pages en subruta del usuario **lemuayala**.
-
-Quien fork el repo debe cambiar el segmento del repo si su nombre difiere.
-
-## Scripts
-
-- `pnpm build` — salida en `dist/`.
-- `pnpm deploy` — `pnpm build && gh-pages -d dist -b github-pages` según [`package.json`](package.json).
+- Cada push a `main` corre [`.github/workflows/deploy-github-pages.yml`](../../../.github/workflows/deploy-github-pages.yml): `pnpm install`, `pnpm build` (incluye `astro check`) y publica `dist/` en la rama `github-pages`.
+- Dominio propio `lemuayala.com.ar` por [`public/CNAME`](../../../public/CNAME), así que el sitio vive en la raíz (sin `base`).
+- pnpm toma la versión de `packageManager` en `package.json`.
 
 ## Variables
 
-- `VITE_PUBLIC_SITE_URL` — URL canónica del sitio en producción (OG, sitemap, canonical). Documentado en README.
+- `SITE_URL` (opcional): dominio público para canonical, OG, hreflang y sitemap. Por defecto `https://lemuayala.com.ar`.
+- `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `RECAPTCHA_SITE_KEY`: el workflow las toma de los secretos `VITE_*` del repo.
 
 ## Problemas típicos
 
-- Pantalla en blanco o assets 404: `base` no coincide con la ruta real del hosting.
-- OG rotas: imagen o canonical con HTTP mezclado con HTTPS, o URL relativa en lugar de absoluta.
+- Formulario que muestra solo el email en producción: faltan secretos de EmailJS o reCAPTCHA en el repo.
+- OG o canonical con otro dominio: revisar la variable `VITE_PUBLIC_SITE_URL` del repo (se pasa como `SITE_URL`).
