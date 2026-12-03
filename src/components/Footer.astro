@@ -1,0 +1,17 @@
+---
+import { getDictionary, type Locale } from '@/i18n/utils';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto flex max-w-[1360px] flex-wrap justify-between gap-3 border-t border-line px-5 py-7 font-mono text-xs text-subtle sm:px-10">
+  <span>© {year} {SITE.author}</span>
+  <span>{dict.footer.builtWith}</span>
+</footer>

@@ -20,9 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Toma la versión de pnpm del campo packageManager de package.json.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - uses: actions/setup-node@v4
         with:
@@ -35,13 +34,13 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          # Opcional: misma URL que en .env local (canonical, OG, sitemap).
-          VITE_PUBLIC_SITE_URL: ${{ vars.VITE_PUBLIC_SITE_URL }}
-          # EmailJS y reCAPTCHA (crear en Repo → Settings → Secrets and variables).
-          VITE_SERVICE_ID: ${{ secrets.VITE_SERVICE_ID }}
-          VITE_TEMPLATE_ID: ${{ secrets.VITE_TEMPLATE_ID }}
-          VITE_PUBLIC_KEY: ${{ secrets.VITE_PUBLIC_KEY }}
-          VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
+          # Opcional: dominio público (canonical, OG, sitemap). Por defecto https://lemuayala.com.ar.
+          SITE_URL: ${{ vars.VITE_PUBLIC_SITE_URL }}
+          # EmailJS y reCAPTCHA: los secretos del repo conservan sus nombres; Astro los lee con estos (astro.config.mjs → env).
+          EMAILJS_SERVICE_ID: ${{ secrets.VITE_SERVICE_ID }}
+          EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_TEMPLATE_ID }}
+          EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_PUBLIC_KEY }}
+          RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
 
       - name: Publicar en rama github-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -1,0 +1,332 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   TOKENS — oscuro por defecto; html[data-theme='light'] los cambia.
+   Un solo acento (lima); el arcoíris queda solo en el borde Siri.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #121214;
+  --surface-2: #18181b;
+  --fg: #ededeb;
+  --muted: #b9b9b5;
+  --subtle: #8f8f8a;
+  --line: #26262a;
+  --line-strong: #3a3a3f;
+  --grid-line: #1a1a1e;
+  --outline-text: #2a2a2f;
+  --accent: #c8f03c;
+  /* Acento para texto: en oscuro el mismo lima; en claro un verde oscuro que cumple contraste. */
+  --accent-ink: #c8f03c;
+  --focus: #a78bfa;
+  --danger: #f87171;
+
+  /* Curvas estilo iOS (mismas que Iron Fit, Glass UI y Forge UI). */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-2: #ebebe7;
+  --fg: #111113;
+  --muted: #45453f;
+  --subtle: #5f5f59;
+  --line: #dcdcd5;
+  --line-strong: #c4c4bc;
+  --grid-line: #e6e6e0;
+  --outline-text: #d9d9d2;
+  --accent: #c8f03c;
+  --accent-ink: #3f6212;
+  --focus: #6d28d9;
+  --danger: #b91c1c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+
+  --ease-out-expo: var(--ease-out-expo);
+  --ease-spring: var(--ease-spring);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #0b0b0c;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  /* Títulos display: condensada, mayúsculas. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  /* Botones: pastilla llena o solo borde (Figma 1). Se achican al presionar, como en iOS. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-base) var(--ease-out-expo),
+      color var(--dur-base) var(--ease-out-expo);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-solid {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn-solid:hover {
+    background: var(--accent);
+    color: #0b0b0c;
+  }
+  .btn-ghost {
+    border: 1px solid var(--fg);
+    color: var(--fg);
+  }
+  .btn-ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .link {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--dur-base) var(--ease-out-expo);
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* ============================================================
+   EFECTO SIRI — borde cónico que gira al pasar el mouse (o al enfocar con teclado). Se conserva del diseño anterior.
+   ============================================================ */
+@property --liquid-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes liquid-rotate {
+  to {
+    --liquid-angle: 360deg;
+  }
+}
+.siri-glow {
+  position: relative;
+  isolation: isolate;
+}
+.siri-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--liquid-angle),
+    transparent 0deg,
+    #60a5fa 60deg,
+    #a78bfa 120deg,
+    #f472b6 180deg,
+    #fbbf24 240deg,
+    #60a5fa 300deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+  z-index: 40;
+}
+.siri-glow:hover::after,
+.siri-glow:focus-within::after {
+  opacity: 1;
+  animation: liquid-rotate 4s linear infinite;
+}
+
+/* ZOOM SOBRE LA FOTO — se conserva; ahora con la curva expo de iOS. */
+.photo-zoom img {
+  transition: transform 900ms var(--ease-out-expo);
+}
+.photo-zoom:hover img,
+.photo-zoom:focus-within img {
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   TRANSICIONES — patrón de Iron Fit / Glass UI / Forge UI.
+   Un IntersectionObserver compartido pone `data-shown` una vez (src/scripts/motion.ts); el CSS hace el movimiento.
+   Visible sin JS y con «reducir movimiento».
+   ============================================================ */
+.reveal {
+  transition:
+    opacity 900ms var(--ease-out-expo) var(--d, 0ms),
+    translate 900ms var(--ease-out-expo) var(--d, 0ms),
+    scale 1100ms var(--ease-out-expo) var(--d, 0ms),
+    filter 900ms var(--ease-out-expo) var(--d, 0ms);
+}
+.reveal:not([data-shown]) {
+  opacity: 0;
+  translate: 0 36px;
+  scale: 0.96;
+  filter: blur(8px);
+}
+
+/* Títulos que aparecen palabra por palabra desde una máscara. */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+  vertical-align: top;
+}
+.reveal-words .word {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    translate 900ms var(--ease-out-expo),
+    rotate 900ms var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+}
+.reveal-words:not([data-shown]) .word {
+  opacity: 0;
+  translate: 0 105%;
+  rotate: 6deg;
+}
+
+/* Entrada del inicio al cargar: CSS puro, escalonada con --d. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+}
+.hero-in {
+  animation: rise-in 1000ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Franja de palabras con contorno: avanza solo cuando la persona baja (--p lo escribe ScrollScene). */
+.marquee-track {
+  translate: calc(var(--p, 0) * -18%) 0;
+}
+
+/* Teléfonos: sin blur en las entradas (caro en GPU). */
+@media (max-width: 767px) {
+  .reveal:not([data-shown]) {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-words .word,
+  .hero-in,
+  .photo-zoom img,
+  .btn {
+    transition: none;
+    animation: none;
+  }
+  .reveal:not([data-shown]),
+  .reveal-words:not([data-shown]) .word {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+    scale: none;
+    filter: none;
+  }
+  .siri-glow:hover::after,
+  .siri-glow:focus-within::after {
+    animation: none;
+  }
+  .photo-zoom:hover img,
+  .photo-zoom:focus-within img,
+  .btn:active {
+    transform: none;
+  }
+  .marquee-track {
+    translate: none;
+  }
+}
+
+@media (scripting: none) {
+  .reveal:not([data-shown]),
+  .reveal-words:not([data-shown]) .word {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+    scale: none;
+    filter: none;
+  }
+}

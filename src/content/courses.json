@@ -1,0 +1,41 @@
+[
+  {
+    "id": "certiprof",
+    "order": 1,
+    "institution": "CertiProf",
+    "names": [{ "es": "Scrum Foundation Professional Certificate", "en": "Scrum Foundation Professional Certificate" }]
+  },
+  {
+    "id": "platzi",
+    "order": 2,
+    "institution": "Platzi",
+    "names": [
+      { "es": "Principios SOLID en C# y .NET", "en": "SOLID Principles in C# and .NET" },
+      { "es": "Buenas prácticas y código limpio en C#", "en": "Best Practices and Clean Code in C#" },
+      { "es": "Unit testing con C# y .NET", "en": "Unit Testing with C# and .NET" },
+      { "es": "Manejo de datos en C# con LINQ", "en": "Data Management in C# with LINQ" },
+      { "es": "SwiftUI desde cero", "en": "SwiftUI from Scratch" },
+      { "es": "Aplicaciones iOS con SwiftUI", "en": "iOS Apps with SwiftUI" },
+      { "es": "SwiftUI: porteo y ciclo de vida de aplicaciones", "en": "SwiftUI: App Porting and Lifecycle" },
+      { "es": "Introducción a React Native", "en": "Introduction to React Native" }
+    ]
+  },
+  {
+    "id": "udemy",
+    "order": 3,
+    "institution": "Udemy",
+    "names": [{ "es": "Fundamentos de Angular", "en": "Angular Fundamentals" }]
+  },
+  {
+    "id": "google",
+    "order": 4,
+    "institution": "Google Actívate",
+    "names": [{ "es": "Desarrollo de apps móviles", "en": "Mobile App Development" }]
+  },
+  {
+    "id": "linkedin",
+    "order": 5,
+    "institution": "LinkedIn Learning",
+    "names": [{ "es": "Fundamentos del desarrollo web: full stack o frontend", "en": "Web Development Fundamentals: Full stack or Frontend" }]
+  }
+]

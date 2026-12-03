@@ -1,0 +1,63 @@
+---
+/**
+ * Título que aparece palabra por palabra (cada una sube desde una máscara con un leve giro).
+ * Cada elemento de `lines` es un renglón; el texto entre asteriscos va en color de acento: «Trabajo *destacado*».
+ * `onLoad`: anima al cargar (inicio) en vez de al entrar en pantalla.
+ */
+type Tag = 'h1' | 'h2' | 'h3' | 'p';
+
+interface Props {
+  lines: readonly string[];
+  as?: Tag;
+  id?: string;
+  class?: string;
+  /** Retraso inicial en ms. */
+  delay?: number;
+  onLoad?: boolean;
+}
+
+const { lines, as: Element = 'h2', id, class: className, delay = 0, onLoad = false } = Astro.props;
+
+type Word = { text: string; accent: boolean; index: number };
+let index = 0;
+const parsed: Word[][] = lines.map((line) =>
+  line
+    .split(/(\*[^*]+\*)/)
+    .filter(Boolean)
+    .flatMap((chunk) => {
+      const accent = chunk.startsWith('*') && chunk.endsWith('*');
+      return chunk
+        .replaceAll('*', '')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((text) => ({ text, accent, index: index++ }));
+    }),
+);
+const label = lines.map((line) => line.replaceAll('*', '')).join(' ');
+---
+
+<Element
+  id={id}
+  class:list={['reveal-words', className]}
+  data-reveal-onload={onLoad ? '' : undefined}
+  aria-label={label}
+  style={`--d: ${delay}ms`}
+>
+  {
+    parsed.map((words, lineIndex) => (
+      <>
+        {lineIndex > 0 && <br />}
+        {words.map((word, wordIndex) => (
+          <>
+            <span class="word-mask" aria-hidden="true">
+              <span class:list={['word', word.accent && 'text-accent-ink']} style={`--i: ${word.index}`}>
+                {word.text}
+              </span>
+            </span>
+            {wordIndex < words.length - 1 && ' '}
+          </>
+        ))}
+      </>
+    ))
+  }
+</Element>

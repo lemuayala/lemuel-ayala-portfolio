@@ -1,0 +1,213 @@
+[
+  {
+    "id": "worldsys",
+    "company": "Plan IT — Worldsys",
+    "country": "AR",
+    "location": {
+      "es": "Argentina",
+      "en": "Argentina"
+    },
+    "role": {
+      "es": "Desarrollador frontend senior",
+      "en": "Senior Frontend Developer"
+    },
+    "client": {
+      "es": "Worldsys",
+      "en": "Worldsys"
+    },
+    "description": {
+      "es": "Micro frontends y vistas para una herramienta de compliance.",
+      "en": "Micro frontends and views for a compliance tool."
+    },
+    "start": "2025-05",
+    "technologies": [
+      "Angular 20",
+      "Module Federation",
+      "TypeScript",
+      "Bootstrap 5",
+      "gridstack.js"
+    ]
+  },
+  {
+    "id": "cetap",
+    "company": "CETAP SA",
+    "country": "AR",
+    "location": {
+      "es": "Argentina",
+      "en": "Argentina"
+    },
+    "role": {
+      "es": "Desarrollador full stack senior",
+      "en": "Senior Full stack Developer"
+    },
+    "client": {
+      "es": "YPF",
+      "en": "YPF"
+    },
+    "description": {
+      "es": "Herramientas de reporte de incidentes para YPF.",
+      "en": "Incident reporting tools for YPF."
+    },
+    "start": "2024-06",
+    "end": "2025-04",
+    "technologies": [
+      ".NET 5",
+      "EF Core",
+      "SQL",
+      "Angular 12",
+      "PrimeNG",
+      "Vue.js",
+      "Ionic"
+    ]
+  },
+  {
+    "id": "atio",
+    "company": "ATIO Group",
+    "country": "MX",
+    "location": {
+      "es": "México, remoto",
+      "en": "Mexico, remote"
+    },
+    "role": {
+      "es": "Software Engineer",
+      "en": "Software Engineer"
+    },
+    "client": {
+      "es": "ATIO Group",
+      "en": "ATIO Group"
+    },
+    "description": {
+      "es": "Desarrollo y mantenimiento de una herramienta para gestionar los servicios y datos de estaciones de servicio.",
+      "en": "Development and maintenance of a tool for managing gas-station services and data."
+    },
+    "start": "2024-03",
+    "end": "2024-06",
+    "technologies": [
+      ".NET Framework",
+      "ASP.NET MVC",
+      ".NET Core",
+      "JavaScript",
+      "jQuery",
+      "Kendo UI"
+    ]
+  },
+  {
+    "id": "freelance-novit",
+    "company": "Freelance",
+    "country": "AR",
+    "location": {
+      "es": "Remoto",
+      "en": "Remote"
+    },
+    "role": {
+      "es": "Desarrollador full stack",
+      "en": "Full stack Developer"
+    },
+    "client": {
+      "es": "Novit, Nordelta",
+      "en": "Novit, Nordelta"
+    },
+    "description": {
+      "es": "Plataforma de control de pagos inmobiliarios.",
+      "en": "Real estate payment management platform."
+    },
+    "start": "2024-01",
+    "end": "2024-03",
+    "technologies": [
+      "Angular",
+      ".NET Core",
+      "Material UI"
+    ]
+  },
+  {
+    "id": "protein-import",
+    "company": "13:e Protein Import",
+    "country": "SE",
+    "location": {
+      "es": "Estocolmo, Suecia · remoto",
+      "en": "Stockholm, Sweden · remote"
+    },
+    "role": {
+      "es": "Desarrollador frontend",
+      "en": "Frontend Developer"
+    },
+    "client": {
+      "es": "13:e Protein Import",
+      "en": "13:e Protein Import"
+    },
+    "description": {
+      "es": "Plataforma de ventas y exportaciones.",
+      "en": "Sales and export platform."
+    },
+    "start": "2023-05",
+    "end": "2023-12",
+    "technologies": [
+      "Angular",
+      "TypeScript",
+      "JavaScript",
+      "Material UI"
+    ]
+  },
+  {
+    "id": "teleperformance",
+    "company": "Teleperformance MAR",
+    "country": "CO",
+    "location": {
+      "es": "Bogotá, Colombia",
+      "en": "Bogotá, Colombia"
+    },
+    "role": {
+      "es": "Desarrollador full stack semi senior",
+      "en": "Mid-level Full stack Developer"
+    },
+    "client": {
+      "es": "Clientes de Colombia e internacionales (Uber, Mercado Libre y otros)",
+      "en": "Colombian and international clients (Uber, Mercado Libre and others)"
+    },
+    "description": {
+      "es": "Herramientas de back office y extensiones web.",
+      "en": "Back-office tools and web extensions."
+    },
+    "start": "2021-08",
+    "end": "2023-05",
+    "technologies": [
+      ".NET Framework",
+      ".NET Core",
+      "Angular",
+      "React",
+      "SQL Server",
+      "Razor"
+    ]
+  },
+  {
+    "id": "openix",
+    "company": "Openix IT Solutions",
+    "country": "AR",
+    "location": {
+      "es": "Jujuy, Argentina",
+      "en": "Jujuy, Argentina"
+    },
+    "role": {
+      "es": "Desarrollador web y mobile full stack",
+      "en": "Full stack Web and Mobile Developer"
+    },
+    "client": {
+      "es": "Infocorp Group (Uruguay) · Ficohsa",
+      "en": "Infocorp Group (Uruguay) · Ficohsa"
+    },
+    "description": {
+      "es": "Sistema de home banking para Ficohsa.",
+      "en": "Home banking system for Ficohsa."
+    },
+    "start": "2018-10",
+    "end": "2021-08",
+    "technologies": [
+      "AngularJS",
+      "ASP.NET",
+      "WCF",
+      "SQL",
+      "Android (Java)",
+      "iOS (Swift)"
+    ]
+  }
+]

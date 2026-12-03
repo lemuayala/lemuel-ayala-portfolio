@@ -1,0 +1,88 @@
+---
+import RevealWords from '@/components/ui/RevealWords.astro';
+import { format, getDictionary, type Locale } from '@/i18n/utils';
+import { formatMonth, getCourses, getEducation, t, type Job } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+  jobs: Job[];
+}
+
+const { locale, jobs } = Astro.props;
+const dict = getDictionary(locale);
+const education = await getEducation();
+const courses = await getCourses();
+---
+
+<section id="trayectoria" aria-labelledby="experience-title" class="border-b border-line">
+  <div class="mx-auto flex max-w-[1360px] flex-col gap-12 px-5 py-24 sm:px-10 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">{dict.experience.eyebrow}</p>
+        <RevealWords id="experience-title" lines={dict.experience.title} class="display text-[clamp(44px,6vw,80px)]" />
+      </div>
+      <p class="max-w-[360px] text-[0.9375rem] leading-relaxed text-subtle">{dict.experience.lead}</p>
+    </div>
+
+    <ol class="flex flex-col border-t border-line">
+      {
+        jobs.map(({ data }) => (
+          <li class="reveal flex flex-wrap items-baseline gap-x-8 gap-y-3 border-b border-line py-7">
+            <p class="flex-[0_0_190px] font-mono text-[0.8125rem] text-subtle">
+              <time datetime={data.start}>{formatMonth(data.start, locale)}</time>
+              {' — '}
+              {data.end ? <time datetime={data.end}>{formatMonth(data.end, locale)}</time> : dict.experience.present}
+            </p>
+            <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
+              <h3 class="text-[1.375rem] font-semibold">{t(data.role, locale)}</h3>
+              <p class="text-[0.9375rem] text-muted">
+                {data.company} · {t(data.location, locale)}
+              </p>
+              <p class="text-[0.9375rem] text-muted">
+                {t(data.description, locale)} <span class="text-subtle">{dict.experience.client}:</span>{' '}
+                <span class="text-fg">{t(data.client, locale)}</span>
+              </p>
+            </div>
+            <p class="min-w-0 flex-[1_1_260px] font-mono text-xs leading-[1.7] text-subtle">
+              {data.technologies.join(' · ')}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="grid gap-10 md:grid-cols-2">
+      <div class="reveal flex flex-col gap-5">
+        <h3 class="eyebrow">{dict.experience.educationTitle}</h3>
+        <ul class="flex flex-col gap-4">
+          {
+            education.map(({ data }) => (
+              <li class="flex flex-col gap-1">
+                <span class="text-[1.0625rem] font-semibold">{t(data.title, locale)}</span>
+                <span class="text-sm text-muted">
+                  {t(data.institution, locale)}
+                  {data.status === 'in-progress' && data.year
+                    ? ` · ${format(dict.experience.inProgressSince, { year: data.year })}`
+                    : data.year && ` · ${data.year}`}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="reveal flex flex-col gap-5" style="--d: 120ms">
+        <h3 class="eyebrow">{dict.experience.coursesTitle}</h3>
+        <ul class="flex flex-col gap-4">
+          {
+            courses.map(({ data }) => (
+              <li class="flex flex-col gap-1">
+                <span class="text-sm font-semibold tracking-wide">{data.institution}</span>
+                <span class="text-sm leading-relaxed text-muted">{data.names.map((name) => t(name, locale)).join(' · ')}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
