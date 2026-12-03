@@ -1,0 +1,90 @@
+[
+  {
+    "id": "devblog-nextjs",
+    "order": 1,
+    "title": { "es": "DevBlog", "en": "DevBlog" },
+    "description": {
+      "es": "Blog técnico con renderizado estático, etiquetas con filtro dinámico e imágenes optimizadas.",
+      "en": "Technical blog with static rendering, dynamic tag filtering and optimized images."
+    },
+    "status": "completed",
+    "technologies": ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    "links": {
+      "demo": "https://devblog-liart-two.vercel.app/",
+      "repo": "https://github.com/lemuayala/devblog-nextjs"
+    },
+    "preview": "devblog.png"
+  },
+  {
+    "id": "glass-ui",
+    "order": 2,
+    "title": { "es": "Glass UI", "en": "Glass UI" },
+    "description": {
+      "es": "Playground interactivo que genera componentes con efecto vidrio y exporta el código en React y React Native.",
+      "en": "Interactive playground that builds glass-style components and exports the code for React and React Native."
+    },
+    "status": "completed",
+    "technologies": ["Next.js", "React", "React Native", "TypeScript", "Tailwind CSS"],
+    "links": {
+      "demo": "https://v0-glass-ui-flax.vercel.app/",
+      "repo": "https://github.com/lemuayala/glass-ui"
+    },
+    "preview": "glass-ui.png"
+  },
+  {
+    "id": "portfolio",
+    "order": 3,
+    "title": { "es": "Portfolio profesional", "en": "Professional portfolio" },
+    "description": {
+      "es": "Este sitio: Astro con islas de React, contenido tipado, rutas en español e inglés y transiciones estilo iOS.",
+      "en": "This site: Astro with React islands, typed content, Spanish and English routes and iOS-style transitions."
+    },
+    "status": "completed",
+    "technologies": ["Astro", "React", "TypeScript", "Tailwind CSS"],
+    "links": {
+      "demo": "https://lemuayala.com.ar/",
+      "repo": "https://github.com/lemuayala/lemuel-ayala-portfolio"
+    },
+    "preview": "portfolio.png"
+  },
+  {
+    "id": "ecommerce-ai-assistant-api",
+    "order": 4,
+    "title": { "es": "E-Commerce AI Assistant API", "en": "E-Commerce AI Assistant API" },
+    "description": {
+      "es": "API para e-commerce con recomendaciones por IA sobre Azure OpenAI, patrón CQRS y archivos en Azure Blob Storage.",
+      "en": "E-commerce API with AI recommendations on Azure OpenAI, the CQRS pattern and files in Azure Blob Storage."
+    },
+    "status": "completed",
+    "technologies": [".NET 9", "ASP.NET Core", "Semantic Kernel", "Azure OpenAI", "MediatR", "SQL Server"],
+    "links": {
+      "repo": "https://github.com/lemuayala/ecomerce-api-iabot"
+    }
+  },
+  {
+    "id": "ecommerce-react",
+    "order": 5,
+    "title": { "es": "E-Commerce React", "en": "E-Commerce React" },
+    "description": {
+      "es": "Tienda online con carrito de compras, autenticación e integración con APIs REST.",
+      "en": "Online store with a shopping cart, authentication and REST API integration."
+    },
+    "status": "completed",
+    "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
+    "links": {
+      "repo": "https://github.com/lemuayala/ecomerce-react-tailwind"
+    }
+  },
+  {
+    "id": "finance-app",
+    "order": 6,
+    "title": { "es": "Finance App", "en": "Finance App" },
+    "description": {
+      "es": "App móvil de finanzas personales: ingresos, gastos, presupuestos y gráficos, con modo sin conexión.",
+      "en": "Personal finance mobile app: income, expenses, budgets and charts, with offline mode."
+    },
+    "status": "completed",
+    "technologies": ["React Native", "TypeScript", "Expo", "Zustand", "Reanimated"],
+    "links": {}
+  }
+]

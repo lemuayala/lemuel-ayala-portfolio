@@ -1,0 +1,39 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import RevealWords from '@/components/ui/RevealWords.astro';
+import ContactForm from '@/components/sections/ContactForm';
+import { getDictionary, type Locale } from '@/i18n/utils';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="contacto" aria-labelledby="contact-title">
+  <div class="mx-auto flex max-w-[1360px] flex-wrap gap-12 px-5 pt-24 pb-16 sm:px-10 md:gap-16 md:pt-28">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
+      <p class="eyebrow">{dict.contact.eyebrow}</p>
+      <RevealWords id="contact-title" lines={dict.contact.title} class="display text-[clamp(56px,8vw,120px)] leading-[0.9]" />
+      <p class="reveal max-w-[460px] text-[1.0625rem] leading-relaxed text-muted text-pretty">{dict.contact.lead}</p>
+      <div class="reveal flex flex-col gap-3">
+        <p class="text-sm text-subtle">{dict.contact.directEmail}</p>
+        <a href={`mailto:${SITE.email}`} class="link inline-flex items-center gap-2 font-mono text-[0.9375rem]">
+          <Icon name="mail" size={16} />
+          {SITE.email}
+        </a>
+        <div class="flex gap-5 font-mono text-sm">
+          <a href={SITE.github} class="link" target="_blank" rel="noopener">GitHub</a>
+          <a href={SITE.linkedin} class="link" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal siri-glow min-w-0 flex-[1_1_420px] rounded-3xl border border-line bg-surface p-6 sm:p-8">
+      <ContactForm client:visible labels={dict.contact.form} email={SITE.email} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/sections/Hero.astro';
+import About from '@/components/sections/About.astro';
+import Experience from '@/components/sections/Experience.astro';
+import Projects from '@/components/sections/Projects.astro';
+import Contact from '@/components/sections/Contact.astro';
+import { format, getDictionary, type Locale } from '@/i18n/utils';
+import { countriesWorkedIn, getJobs, getProjects, yearsOfExperience } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const [jobs, projects] = await Promise.all([getJobs(), getProjects()]);
+const years = yearsOfExperience(jobs);
+---
+
+<BaseLayout locale={locale} title={dict.meta.title} description={format(dict.meta.description, { years })}>
+  <Header locale={locale} />
+  <main id="contenido">
+    <Hero locale={locale} years={years} sectionCount={5} />
+    <About locale={locale} years={years} countries={countriesWorkedIn(jobs)} projectCount={projects.length} />
+    <Experience locale={locale} jobs={jobs} />
+    <Projects locale={locale} projects={projects} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<script>
+  import '@/scripts/motion';
+</script>

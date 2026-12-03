@@ -1,0 +1,86 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import RevealWords from '@/components/ui/RevealWords.astro';
+import { format, getDictionary, type Locale } from '@/i18n/utils';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+  years: number;
+  sectionCount: number;
+}
+
+const { locale, years, sectionCount } = Astro.props;
+const dict = getDictionary(locale);
+const marqueeText = [...dict.hero.marquee, ...dict.hero.marquee, ...dict.hero.marquee].join(' · ');
+const total = String(sectionCount).padStart(2, '0');
+---
+
+<section
+  id="inicio"
+  aria-labelledby="hero-title"
+  data-scroll-scene="hero"
+  class="relative overflow-hidden border-b border-line"
+>
+  <!-- Grilla editorial de 3 columnas (Figma 1). -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 mx-auto grid max-w-[1360px] grid-cols-3 px-5 sm:px-10"
+  >
+    <div class="border-x border-[var(--grid-line)]"></div>
+    <div class="border-r border-[var(--grid-line)]"></div>
+    <div class="border-r border-[var(--grid-line)]"></div>
+  </div>
+
+  <!-- Roles con contorno detrás del nombre (Figma 2): avanzan con el scroll. -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[26%] -translate-y-1/2 whitespace-nowrap md:top-1/2">
+    <div
+      class="marquee-track display inline-block text-[clamp(96px,14vw,180px)] leading-none text-transparent [-webkit-text-stroke:1px_var(--outline-text)]"
+    >
+      {marqueeText}
+    </div>
+  </div>
+
+  <div class="relative mx-auto flex max-w-[1360px] flex-col items-center gap-7 px-5 pt-24 pb-20 text-center sm:px-10 md:pt-32 md:pb-24">
+    <p class="hero-in eyebrow flex items-center gap-2.5 text-muted" style="--d: 0ms">
+      <span class="size-2 rounded-full bg-accent"></span>
+      {dict.hero.available}
+    </p>
+
+    <RevealWords
+      as="h1"
+      id="hero-title"
+      lines={['Lemuel', 'Ayala']}
+      onLoad
+      delay={150}
+      class="display text-[clamp(64px,11vw,168px)] leading-[0.9]"
+    />
+
+    <p class="hero-in text-lg tracking-[0.28em] text-accent-ink uppercase sm:text-xl" style="--d: 420ms">
+      {dict.hero.role}
+    </p>
+    <p class="hero-in max-w-[640px] text-lg leading-relaxed text-muted text-pretty" style="--d: 520ms">
+      {format(dict.hero.description, { years })}
+    </p>
+
+    <div class="hero-in mt-2 flex flex-wrap justify-center gap-3" style="--d: 620ms">
+      <a href="#proyectos" class="btn btn-solid">{dict.hero.ctaProjects}</a>
+      <a href={SITE.cvPath} download="Lemuel-Ayala-CV.pdf" class="btn btn-ghost">
+        <Icon name="download" size={16} />
+        {dict.hero.ctaCv}
+      </a>
+    </div>
+  </div>
+
+  <div class="relative mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 pb-7 font-mono text-xs tracking-widest text-subtle sm:px-10">
+    <div class="flex gap-2">
+      <a href={SITE.github} class="flex size-11 items-center justify-center text-muted hover:text-fg" rel="noopener" target="_blank">
+        <Icon name="github" label="GitHub" />
+      </a>
+      <a href={SITE.linkedin} class="flex size-11 items-center justify-center text-muted hover:text-fg" rel="noopener" target="_blank">
+        <Icon name="linkedin" label="LinkedIn" />
+      </a>
+    </div>
+    <span aria-hidden="true"><span class="text-fg">01</span> / {total}</span>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "licenciatura",
+    "order": 1,
+    "title": { "es": "Licenciatura en Informática Educativa", "en": "Bachelor's Degree in Educational Computing" },
+    "institution": { "es": "Universidad Nacional de Jujuy", "en": "National University of Jujuy" }
+  },
+  {
+    "id": "apu",
+    "order": 2,
+    "title": { "es": "Analista Programador Universitario", "en": "University Programmer Analyst" },
+    "institution": { "es": "Universidad Nacional de Jujuy", "en": "National University of Jujuy" }
+  },
+  {
+    "id": "tecnico",
+    "order": 3,
+    "title": { "es": "Técnico en Informática", "en": "IT Technician" },
+    "institution": {
+      "es": "Escuela de Minas «Dr. Horacio Carrillo»",
+      "en": "Escuela de Minas «Dr. Horacio Carrillo»"
+    },
+    "year": 2015
+  }
+]

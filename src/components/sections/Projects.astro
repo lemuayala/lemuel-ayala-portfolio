@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import RevealWords from '@/components/ui/RevealWords.astro';
+import { format, getDictionary, type Locale } from '@/i18n/utils';
+import { t, type Project } from '@/lib/content';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+  projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const dict = getDictionary(locale);
+
+// Capturas en src/assets/previews/: Astro las pasa a WebP con medidas (sin saltos de layout).
+const previews = import.meta.glob<{ default: ImageMetadata }>('/src/assets/previews/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+});
+const previewFor = (file?: string) => (file ? previews[`/src/assets/previews/${file}`]?.default : undefined);
+---
+
+<section id="proyectos" aria-labelledby="projects-title" class="border-b border-line">
+  <div class="mx-auto flex max-w-[1360px] flex-col gap-12 px-5 py-24 sm:px-10 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">{dict.projects.eyebrow}</p>
+        <RevealWords id="projects-title" lines={dict.projects.title} class="display text-[clamp(44px,6vw,80px)]" />
+      </div>
+      <a href={SITE.github} class="link inline-flex items-center gap-1.5 text-[0.8125rem] tracking-[0.14em] uppercase" target="_blank" rel="noopener">
+        {dict.projects.seeAll}
+        <Icon name="arrowUpRight" size={16} />
+        <span class="sr-only">{dict.a11y.newTab}</span>
+      </a>
+    </div>
+
+    <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,380px),1fr))] gap-6">
+      {
+        projects.map(({ data }, i) => {
+          const preview = previewFor(data.preview);
+          const title = t(data.title, locale);
+          return (
+            <li
+              class="reveal siri-glow photo-zoom flex flex-col rounded-3xl border border-line bg-surface"
+              style={`--d: ${(i % 3) * 90}ms`}
+            >
+              <div class="relative aspect-[16/10] overflow-hidden rounded-t-3xl border-b border-line bg-surface-2">
+                {preview ? (
+                  <Image
+                    src={preview}
+                    alt={format(dict.projects.previewAlt, { title })}
+                    widths={[400, 640, 960]}
+                    sizes="(min-width: 1280px) 420px, (min-width: 768px) 45vw, 90vw"
+                    class="size-full object-cover object-top"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="flex size-full items-center justify-center font-mono text-xs tracking-[0.12em] text-subtle uppercase">
+                    {dict.projects.noPreview}
+                  </div>
+                )}
+                <span class="absolute top-3.5 left-3.5 z-50 rounded-full border border-line-strong bg-bg/85 px-3 py-1.5 font-mono text-[0.6875rem] text-fg">
+                  {String(i + 1).padStart(2, '0')}
+                  {data.status === 'in-progress' && <> · {dict.projects.status['in-progress']}</>}
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col gap-3.5 p-6">
+                <h3 class="text-[1.375rem] font-semibold">{title}</h3>
+                <p class="text-[0.9375rem] leading-relaxed text-muted">{t(data.description, locale)}</p>
+                <p class="font-mono text-xs leading-[1.7] text-subtle">{data.technologies.join(' · ')}</p>
+                {(data.links.demo || data.links.repo) && (
+                  <div class="mt-auto flex gap-5 pt-2 text-[0.8125rem] tracking-[0.1em] uppercase">
+                    {data.links.demo && (
+                      <a href={data.links.demo} class="link inline-flex items-center gap-1" target="_blank" rel="noopener">
+                        {dict.projects.demo}
+                        <Icon name="arrowUpRight" size={14} />
+                        <span class="sr-only">
+                          {title} {dict.a11y.newTab}
+                        </span>
+                      </a>
+                    )}
+                    {data.links.repo && (
+                      <a href={data.links.repo} class="link inline-flex items-center gap-1 text-muted" target="_blank" rel="noopener">
+                        {dict.projects.code}
+                        <Icon name="github" size={14} />
+                        <span class="sr-only">
+                          {title} {dict.a11y.newTab}
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

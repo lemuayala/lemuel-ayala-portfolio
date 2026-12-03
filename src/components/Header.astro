@@ -1,0 +1,117 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { getDictionary, homePath, otherLocale, LOCALE_META, type Locale } from '@/i18n/utils';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const other = otherLocale(locale);
+const links = [
+  { href: '#sobre-mi', label: dict.nav.about },
+  { href: '#trayectoria', label: dict.nav.experience },
+  { href: '#proyectos', label: dict.nav.projects },
+  { href: '#contacto', label: dict.nav.contact },
+];
+const [domainName, domainTld] = SITE.domainLabel.split(/\.(.+)/);
+---
+
+<a
+  href="#contenido"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+>
+  {dict.a11y.skipToContent}
+</a>
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md max-md:bg-bg max-md:backdrop-blur-none">
+  <div class="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 py-3 sm:px-10">
+    <a href={homePath(locale)} class="font-mono text-sm tracking-wide text-fg no-underline">
+      {domainName}<span class="text-accent-ink">.{domainTld}</span>
+    </a>
+
+    <nav aria-label={dict.a11y.mainNav} class="hidden md:block">
+      <ul class="flex gap-7 text-[0.8125rem] tracking-[0.14em] uppercase">
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a href={href} class="text-muted no-underline transition-colors duration-200 hover:text-fg">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={homePath(other)}
+        hreflang={LOCALE_META[other].htmlLang}
+        lang={LOCALE_META[other].htmlLang}
+        aria-label={dict.a11y.switchLanguage}
+        class="btn btn-ghost min-h-11 border-line-strong px-4 font-mono text-xs tracking-widest"
+      >
+        {dict.nav.otherLanguage}
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label={dict.a11y.toggleTheme}
+        aria-pressed="false"
+        class="btn btn-ghost size-11 min-h-11 border-line-strong p-0"
+      >
+        <Icon name="moon" class="theme-icon-dark" />
+        <Icon name="sun" class="theme-icon-light" />
+      </button>
+
+      <details class="relative md:hidden">
+        <summary
+          class="btn btn-ghost size-11 min-h-11 cursor-pointer list-none border-line-strong p-0 [&::-webkit-details-marker]:hidden"
+          aria-label={dict.a11y.openMenu}
+        >
+          <Icon name="menu" />
+        </summary>
+        <nav
+          aria-label={dict.a11y.mainNav}
+          class="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-surface p-2 shadow-2xl"
+        >
+          <ul class="flex flex-col">
+            {
+              links.map(({ href, label }) => (
+                <li>
+                  <a
+                    href={href}
+                    class="flex min-h-11 items-center rounded-xl px-4 text-sm tracking-[0.12em] text-fg uppercase no-underline hover:bg-surface-2"
+                    data-close-menu
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* El SVG es de otro componente: el selector va global entero para que lo alcance. */
+  :global(html[data-theme='light'] .theme-icon-dark),
+  :global(html:not([data-theme='light']) .theme-icon-light) {
+    display: none;
+  }
+</style>
+
+<script>
+  import '@/scripts/theme';
+
+  // Menú móvil: se cierra al elegir una sección.
+  document.querySelectorAll('[data-close-menu]').forEach((link) => {
+    link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+  });
+</script>

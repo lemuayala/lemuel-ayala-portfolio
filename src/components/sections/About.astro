@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import RevealWords from '@/components/ui/RevealWords.astro';
+import { getDictionary, type Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  years: number;
+  countries: number;
+  projectCount: number;
+}
+
+const { locale, years, countries, projectCount } = Astro.props;
+const dict = getDictionary(locale);
+
+// La foto se toma de src/assets/profile.(jpg|jpeg|png|webp) si existe; si no, se muestra el marcador.
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/profile.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+
+const stats = [
+  { value: `+${years}`, label: dict.about.stats.years },
+  { value: String(countries), label: dict.about.stats.countries },
+  { value: String(projectCount), label: dict.about.stats.projects },
+];
+
+const skills = ['React', 'Angular', 'TypeScript', 'Next.js', 'Astro', '.NET', 'C#', 'SQL Server', 'React Native', 'Azure OpenAI', 'Semantic Kernel', 'MCP'];
+---
+
+<section id="sobre-mi" aria-labelledby="about-title" class="border-b border-line">
+  <div class="mx-auto flex max-w-[1360px] flex-wrap items-center gap-12 px-5 py-24 sm:px-10 md:gap-16 md:py-28">
+    <div
+      class="reveal siri-glow photo-zoom aspect-[4/5] max-w-[440px] flex-[1_1_300px] overflow-hidden rounded-3xl border border-line bg-surface"
+    >
+      {
+        photo ? (
+          <Image
+            src={photo}
+            alt={dict.about.photoAlt}
+            widths={[400, 600, 880]}
+            sizes="(min-width: 768px) 440px, 90vw"
+            class="size-full object-cover grayscale"
+            loading="lazy"
+          />
+        ) : (
+          <div class="flex size-full flex-col items-center justify-center gap-3 font-mono text-xs tracking-[0.12em] text-subtle uppercase">
+            <Icon name="user" size={40} />
+            {dict.about.photoPlaceholder}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="flex min-w-0 flex-[999_1_480px] flex-col gap-7">
+      <p class="eyebrow">{dict.about.eyebrow}</p>
+      <RevealWords id="about-title" lines={dict.about.title} class="display text-[clamp(44px,6vw,80px)]" />
+      <p class="reveal max-w-[660px] text-[1.0625rem] leading-[1.7] text-muted text-pretty">{dict.about.body}</p>
+
+      <dl class="reveal grid grid-cols-3 border-y border-line">
+        {
+          stats.map(({ value, label }, i) => (
+            <div class:list={['flex flex-col-reverse gap-1 py-5', i > 0 && 'border-l border-line pl-5']}>
+              <dt class="text-sm text-subtle">{label}</dt>
+              <dd class="display m-0 text-[2.75rem]">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="reveal flex flex-col gap-3">
+        <p class="sr-only">{dict.about.skillsLabel}</p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            skills.map((skill) => (
+              <li class="rounded-full border border-line-strong px-3.5 py-2 font-mono text-xs text-muted">{skill}</li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal siri-glow flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6">
+        <h3 class="eyebrow text-accent-ink">{dict.about.aiTitle}</h3>
+        <ul class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
+          {
+            dict.about.aiTools.map(({ name, use }) => (
+              <li class="flex flex-col gap-1.5">
+                <span class="text-[1.0625rem] font-semibold">{name}</span>
+                <span class="text-sm leading-normal text-muted">{use}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
