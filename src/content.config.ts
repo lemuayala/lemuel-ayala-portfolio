@@ -20,6 +20,8 @@ const projects = defineCollection({
       demo: z.url().optional(),
       repo: z.url().optional(),
     }),
+    /** Rol, impacto y alcance: lo que un reclutador busca en cada proyecto. */
+    highlights: z.object({ role: localized, impact: localized, scope: localized }),
     /** Archivo en src/assets/previews/ (sin captura se muestra un marcador). */
     preview: z.string().optional(),
   }),
@@ -47,7 +49,9 @@ const education = defineCollection({
   schema: z.object({
     title: localized,
     institution: localized,
+    /** Año de egreso, o de inicio si está en curso. */
     year: z.number().int().optional(),
+    status: z.enum(['completed', 'in-progress']),
     order: z.number().int(),
   }),
 });

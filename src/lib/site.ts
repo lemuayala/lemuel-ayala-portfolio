@@ -7,7 +7,7 @@ export const SITE = {
   github: 'https://github.com/lemuayala',
   linkedin: 'https://www.linkedin.com/in/lemuayala/',
   cvPath: '/documents/lemuel-ayala-cv.pdf',
-  /** Imagen para redes (Open Graph). Pendiente: una de 1200×630. */
+  /** Imagen para redes (Open Graph), 1200×630. */
   ogImage: '/image.png',
   gtmId: 'GTM-PLJRW63K',
 } as const;

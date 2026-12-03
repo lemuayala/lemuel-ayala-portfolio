@@ -1,6 +1,6 @@
 ---
 import RevealWords from '@/components/ui/RevealWords.astro';
-import { getDictionary, type Locale } from '@/i18n/utils';
+import { format, getDictionary, type Locale } from '@/i18n/utils';
 import { formatMonth, getCourses, getEducation, t, type Job } from '@/lib/content';
 
 interface Props {
@@ -61,7 +61,9 @@ const courses = await getCourses();
                 <span class="text-[1.0625rem] font-semibold">{t(data.title, locale)}</span>
                 <span class="text-sm text-muted">
                   {t(data.institution, locale)}
-                  {data.year && ` · ${data.year}`}
+                  {data.status === 'in-progress' && data.year
+                    ? ` · ${format(dict.experience.inProgressSince, { year: data.year })}`
+                    : data.year && ` · ${data.year}`}
                 </span>
               </li>
             ))

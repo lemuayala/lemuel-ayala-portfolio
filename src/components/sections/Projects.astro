@@ -68,6 +68,14 @@ const previewFor = (file?: string) => (file ? previews[`/src/assets/previews/${f
               <div class="flex flex-1 flex-col gap-3.5 p-6">
                 <h3 class="text-[1.375rem] font-semibold">{title}</h3>
                 <p class="text-[0.9375rem] leading-relaxed text-muted">{t(data.description, locale)}</p>
+                <dl class="grid gap-2 border-y border-line py-3.5 text-sm">
+                  {(['role', 'impact', 'scope'] as const).map((key) => (
+                    <div class="grid grid-cols-[5.5rem_1fr] gap-3">
+                      <dt class="font-mono text-xs tracking-[0.1em] text-subtle uppercase">{dict.projects.highlights[key]}</dt>
+                      <dd class="m-0 text-muted">{t(data.highlights[key], locale)}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <p class="font-mono text-xs leading-[1.7] text-subtle">{data.technologies.join(' · ')}</p>
                 {(data.links.demo || data.links.repo) && (
                   <div class="mt-auto flex gap-5 pt-2 text-[0.8125rem] tracking-[0.1em] uppercase">

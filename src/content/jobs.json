@@ -1,5 +1,34 @@
 [
   {
+    "id": "worldsys",
+    "company": "Plan IT — Worldsys",
+    "country": "AR",
+    "location": {
+      "es": "Argentina",
+      "en": "Argentina"
+    },
+    "role": {
+      "es": "Desarrollador frontend senior",
+      "en": "Senior Frontend Developer"
+    },
+    "client": {
+      "es": "Worldsys",
+      "en": "Worldsys"
+    },
+    "description": {
+      "es": "Micro frontends y vistas para una herramienta de compliance.",
+      "en": "Micro frontends and views for a compliance tool."
+    },
+    "start": "2025-05",
+    "technologies": [
+      "Angular 20",
+      "Module Federation",
+      "TypeScript",
+      "Bootstrap 5",
+      "gridstack.js"
+    ]
+  },
+  {
     "id": "cetap",
     "company": "CETAP SA",
     "country": "AR",
@@ -8,8 +37,8 @@
       "en": "Argentina"
     },
     "role": {
-      "es": "Desarrollador senior",
-      "en": "Senior Developer"
+      "es": "Desarrollador full stack senior",
+      "en": "Senior Full stack Developer"
     },
     "client": {
       "es": "YPF",
@@ -20,6 +49,7 @@
       "en": "Incident reporting tools for YPF."
     },
     "start": "2024-06",
+    "end": "2025-04",
     "technologies": [
       ".NET 5",
       "EF Core",

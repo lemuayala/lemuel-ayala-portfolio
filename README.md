@@ -45,7 +45,9 @@ src/
 public/
 ├── CNAME                 # dominio lemuayala.com.ar
 ├── documents/lemuel-ayala-cv.pdf
-└── image.png             # favicon e imagen para redes
+├── favicons/             # íconos claro/oscuro según el tema del sistema
+├── apple-touch-icon.png
+└── image.png             # imagen para redes (Open Graph, 1200×630)
 ```
 
 ### Agregar o cambiar contenido

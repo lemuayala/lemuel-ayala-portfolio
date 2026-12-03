@@ -17,7 +17,4 @@ description: Auditoría y cambios SEO del portfolio (Astro estático) — meta, 
 2. `<title>` y `description` por idioma; los años de experiencia se calculan de los datos.
 3. Open Graph y Twitter por idioma; JSON-LD `Person` con `sameAs`.
 4. `robots.txt` y `sitemap.xml` como endpoints en `src/pages/`.
-
-## Pendiente
-
-- Imagen Open Graph de 1200×630 (hoy `public/image.png`, el favicon). Cambiar `SITE.ogImage` en [`src/lib/site.ts`](../../../src/lib/site.ts).
+5. Imagen Open Graph de 1200×630 en `public/image.png` (`SITE.ogImage` en [`src/lib/site.ts`](../../../src/lib/site.ts)) y favicons claro/oscuro en `public/favicons/`.

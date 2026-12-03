@@ -1,46 +1,75 @@
 [
   {
-    "id": "devblog-nextjs",
-    "order": 1,
-    "title": { "es": "DevBlog", "en": "DevBlog" },
-    "description": {
-      "es": "Blog técnico con renderizado estático, etiquetas con filtro dinámico e imágenes optimizadas.",
-      "en": "Technical blog with static rendering, dynamic tag filtering and optimized images."
-    },
-    "status": "completed",
-    "technologies": ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    "links": {
-      "demo": "https://devblog-liart-two.vercel.app/",
-      "repo": "https://github.com/lemuayala/devblog-nextjs"
-    },
-    "preview": "devblog.png"
-  },
-  {
     "id": "glass-ui",
-    "order": 2,
-    "title": { "es": "Glass UI", "en": "Glass UI" },
+    "order": 1,
+    "title": {
+      "es": "Glass UI",
+      "en": "Glass UI"
+    },
     "description": {
-      "es": "Playground interactivo que genera componentes con efecto vidrio y exporta el código en React y React Native.",
-      "en": "Interactive playground that builds glass-style components and exports the code for React and React Native."
+      "es": "Playground de glassmorphism para web y React Native: ajustás componentes estilo iOS, exportás TSX y generás un GLASS.md para tu stack.",
+      "en": "Glassmorphism playground for web and React Native: tune iOS-style components, export TSX and generate a GLASS.md for your stack."
     },
     "status": "completed",
-    "technologies": ["Next.js", "React", "React Native", "TypeScript", "Tailwind CSS"],
+    "highlights": {
+      "role": {
+        "es": "Diseño de sistema y DX",
+        "en": "Design system and DX"
+      },
+      "impact": {
+        "es": "Acelera el prototipado visual reutilizable",
+        "en": "Faster reusable visual prototyping"
+      },
+      "scope": {
+        "es": "Web, React Native y exportador de componentes",
+        "en": "Web, React Native and component exporter"
+      }
+    },
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "React Native",
+      "TypeScript",
+      "Tailwind CSS 4"
+    ],
     "links": {
-      "demo": "https://v0-glass-ui-flax.vercel.app/",
+      "demo": "https://glass-ui-play.vercel.app/",
       "repo": "https://github.com/lemuayala/glass-ui"
     },
     "preview": "glass-ui.png"
   },
   {
     "id": "portfolio",
-    "order": 3,
-    "title": { "es": "Portfolio profesional", "en": "Professional portfolio" },
+    "order": 2,
+    "title": {
+      "es": "Portfolio profesional",
+      "en": "Professional portfolio"
+    },
     "description": {
       "es": "Este sitio: Astro con islas de React, contenido tipado, rutas en español e inglés y transiciones estilo iOS.",
       "en": "This site: Astro with React islands, typed content, Spanish and English routes and iOS-style transitions."
     },
     "status": "completed",
-    "technologies": ["Astro", "React", "TypeScript", "Tailwind CSS"],
+    "highlights": {
+      "role": {
+        "es": "Producto de punta a punta",
+        "en": "End-to-end product"
+      },
+      "impact": {
+        "es": "Marca personal y contactos nuevos",
+        "en": "Personal brand and new leads"
+      },
+      "scope": {
+        "es": "UX/UI, contenido, rendimiento y SEO",
+        "en": "UX/UI, content, performance and SEO"
+      }
+    },
+    "technologies": [
+      "Astro",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "links": {
       "demo": "https://lemuayala.com.ar/",
       "repo": "https://github.com/lemuayala/lemuel-ayala-portfolio"
@@ -49,42 +78,78 @@
   },
   {
     "id": "ecommerce-ai-assistant-api",
-    "order": 4,
-    "title": { "es": "E-Commerce AI Assistant API", "en": "E-Commerce AI Assistant API" },
+    "order": 3,
+    "title": {
+      "es": "E-Commerce AI Assistant API",
+      "en": "E-Commerce AI Assistant API"
+    },
     "description": {
-      "es": "API para e-commerce con recomendaciones por IA sobre Azure OpenAI, patrón CQRS y archivos en Azure Blob Storage.",
-      "en": "E-commerce API with AI recommendations on Azure OpenAI, the CQRS pattern and files in Azure Blob Storage."
+      "es": "API .NET con Semantic Kernel, CQRS y Azure OpenAI para el catálogo y un asistente de e-commerce. Base archivada, en evolución.",
+      "en": ".NET API with Semantic Kernel, CQRS and Azure OpenAI for the catalog and an e-commerce assistant. Archived baseline, still evolving."
     },
     "status": "completed",
-    "technologies": [".NET 9", "ASP.NET Core", "Semantic Kernel", "Azure OpenAI", "MediatR", "SQL Server"],
+    "highlights": {
+      "role": {
+        "es": "Líder de backend",
+        "en": "Backend lead"
+      },
+      "impact": {
+        "es": "Base sólida para funcionalidades con IA",
+        "en": "Solid baseline for AI features"
+      },
+      "scope": {
+        "es": "API, dominio CQRS e integración con OpenAI",
+        "en": "API, CQRS domain and OpenAI integration"
+      }
+    },
+    "technologies": [
+      ".NET 9",
+      "ASP.NET Core",
+      "Semantic Kernel",
+      "Azure OpenAI",
+      "Dapper",
+      "MediatR",
+      "SQL Server"
+    ],
     "links": {
       "repo": "https://github.com/lemuayala/ecomerce-api-iabot"
     }
   },
   {
-    "id": "ecommerce-react",
-    "order": 5,
-    "title": { "es": "E-Commerce React", "en": "E-Commerce React" },
-    "description": {
-      "es": "Tienda online con carrito de compras, autenticación e integración con APIs REST.",
-      "en": "Online store with a shopping cart, authentication and REST API integration."
-    },
-    "status": "completed",
-    "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
-    "links": {
-      "repo": "https://github.com/lemuayala/ecomerce-react-tailwind"
-    }
-  },
-  {
     "id": "finance-app",
-    "order": 6,
-    "title": { "es": "Finance App", "en": "Finance App" },
-    "description": {
-      "es": "App móvil de finanzas personales: ingresos, gastos, presupuestos y gráficos, con modo sin conexión.",
-      "en": "Personal finance mobile app: income, expenses, budgets and charts, with offline mode."
+    "order": 4,
+    "title": {
+      "es": "Finance App",
+      "en": "Finance App"
     },
-    "status": "completed",
-    "technologies": ["React Native", "TypeScript", "Expo", "Zustand", "Reanimated"],
-    "links": {}
+    "description": {
+      "es": "App móvil de finanzas personales: ingresos, gastos, presupuestos y reportes visuales.",
+      "en": "Personal finance mobile app: income, expenses, budgets and visual reports."
+    },
+    "status": "in-progress",
+    "highlights": {
+      "role": {
+        "es": "Producto y frontend mobile",
+        "en": "Product and mobile frontend"
+      },
+      "impact": {
+        "es": "MVP funcional para el control diario",
+        "en": "Working MVP for daily tracking"
+      },
+      "scope": {
+        "es": "Arquitectura, UI y estado global",
+        "en": "Architecture, UI and global state"
+      }
+    },
+    "technologies": [
+      "React Native",
+      "TypeScript",
+      "Expo",
+      "Zustand",
+      "Reanimated"
+    ],
+    "links": {
+      "repo": "https://github.com/lemuayala/finanzas"
+    }
   }
 ]

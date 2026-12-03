@@ -28,15 +28,15 @@ const es = {
     available: 'Disponible para nuevos proyectos',
     role: 'AI Software Engineer',
     description:
-      'Más de {years} años construyendo productos web y móviles de punta a punta. Hoy trabajo con agentes de IA (Claude Code, Cursor y Codex) integrados a todo mi flujo, de la arquitectura a los tests. Clientes como YPF, Uber, Mercado Libre y Ficohsa.',
+      'Más de {years} años construyendo productos web y móviles de punta a punta. Hoy desarrollo micro frontends con Angular para compliance y trabajo con agentes de IA (Claude Code, Cursor y Codex) en todo mi flujo, de la arquitectura a los tests. Clientes como YPF, Uber, Mercado Libre y Ficohsa.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
-    marquee: ['AI Engineer', 'Full stack', 'Frontend', '.NET', 'React', 'Angular'],
+    marquee: ['AI Engineer', 'Full stack', 'Micro frontends', 'Angular', '.NET', 'React'],
   },
   about: {
     eyebrow: '02 — Sobre mí',
     title: ['Software con IA,', '*criterio de ingeniería*'],
-    body: 'Soy analista programador universitario y licenciado en Informática Educativa por la Universidad Nacional de Jujuy. Trabajo en todo el ciclo de un producto: desde la base de datos y la API en .NET hasta interfaces en React y Angular cuidadas al detalle. Uso la IA para ir más rápido sin bajar la calidad: yo defino la arquitectura y reviso cada cambio; los agentes ejecutan, prueban y documentan.',
+    body: 'Soy analista programador universitario por la Universidad Nacional de Jujuy, donde estoy cursando la Licenciatura en Informática Educativa. Trabajo en todo el ciclo de un producto: desde la base de datos y la API en .NET hasta micro frontends en Angular e interfaces en React cuidadas al detalle. Uso la IA para ir más rápido sin bajar la calidad: yo defino la arquitectura y reviso cada cambio; los agentes ejecutan, prueban y documentan.',
     photoPlaceholder: 'Foto próximamente',
     photoAlt: 'Lemuel Ayala',
     stats: {
@@ -59,6 +59,7 @@ const es = {
     present: 'hoy',
     client: 'Cliente',
     educationTitle: 'Formación',
+    inProgressSince: 'en curso desde {year}',
     coursesTitle: 'Cursos y certificaciones',
   },
   projects: {
@@ -70,6 +71,7 @@ const es = {
     noPreview: 'Captura próximamente',
     previewAlt: 'Captura de {title}',
     status: { completed: 'Completado', 'in-progress': 'En desarrollo' },
+    highlights: { role: 'Rol', impact: 'Impacto', scope: 'Alcance' },
   },
   contact: {
     eyebrow: '05 — Contacto',
@@ -123,15 +125,15 @@ const en: UiDictionary = {
     available: 'Available for new projects',
     role: 'AI Software Engineer',
     description:
-      '{years}+ years building web and mobile products end to end. Today I work with AI agents (Claude Code, Cursor and Codex) built into my whole workflow, from architecture to tests. Clients include YPF, Uber, Mercado Libre and Ficohsa.',
+      '{years}+ years building web and mobile products end to end. Today I build Angular micro frontends for compliance and work with AI agents (Claude Code, Cursor and Codex) across my whole workflow, from architecture to tests. Clients include YPF, Uber, Mercado Libre and Ficohsa.',
     ctaProjects: 'See projects',
     ctaCv: 'Download résumé',
-    marquee: ['AI Engineer', 'Full stack', 'Frontend', '.NET', 'React', 'Angular'],
+    marquee: ['AI Engineer', 'Full stack', 'Micro frontends', 'Angular', '.NET', 'React'],
   },
   about: {
     eyebrow: '02 — About',
     title: ['Software built with AI,', '*engineered with care*'],
-    body: 'I hold a degree as a University Programmer Analyst and a Bachelor’s in Educational Computing from the National University of Jujuy. I work across the whole product lifecycle: from the database and the .NET API to carefully crafted React and Angular interfaces. I use AI to move faster without lowering the bar: I set the architecture and review every change; the agents implement, test and document.',
+    body: 'I’m a University Programmer Analyst from the National University of Jujuy, where I’m now studying for a Bachelor’s in Educational Computing. I work across the whole product lifecycle: from the database and the .NET API to Angular micro frontends and carefully crafted React interfaces. I use AI to move faster without lowering the bar: I set the architecture and review every change; the agents implement, test and document.',
     photoPlaceholder: 'Photo coming soon',
     photoAlt: 'Lemuel Ayala',
     stats: {
@@ -154,6 +156,7 @@ const en: UiDictionary = {
     present: 'present',
     client: 'Client',
     educationTitle: 'Education',
+    inProgressSince: 'in progress since {year}',
     coursesTitle: 'Courses and certifications',
   },
   projects: {
@@ -165,6 +168,7 @@ const en: UiDictionary = {
     noPreview: 'Screenshot coming soon',
     previewAlt: 'Screenshot of {title}',
     status: { completed: 'Completed', 'in-progress': 'In progress' },
+    highlights: { role: 'Role', impact: 'Impact', scope: 'Scope' },
   },
   contact: {
     eyebrow: '05 — Contact',
