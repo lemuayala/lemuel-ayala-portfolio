@@ -4,22 +4,38 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
 ## [Unreleased]
 
-### Añadido
+## [3.0.0] — 2026-12-03
 
-- Documentación de variables `VITE_PUBLIC_SITE_URL`, SEO (`robots.txt`, `sitemap.xml`, meta Open Graph).
-- Reglas y skills de Cursor en `.cursor/rules` y `.cursor/skills`.
+Rediseño completo y migración a Astro.
 
 ### Cambiado
 
-- Dependencias actualizadas dentro de rangos semver compatibles (`pnpm update` en `^`); añadido `@types/node` para el plugin SEO en `vite.config.ts`.
+- **Stack:** de React + Vite (SPA) a Astro 7 con islas de React. El HTML sale armado en el build.
+- **Diseño:** estilo editorial oscuro con grilla de 3 columnas, tipografía display condensada y un solo acento lima. Se conservan el borde Siri y el zoom sobre las capturas.
+- **Perfil:** AI Software Engineer, con un bloque sobre el uso de Claude Code, Cursor y Codex en el flujo de trabajo.
+- **Idiomas:** rutas `/` y `/en/` con `hreflang`, en lugar de cambiar el idioma en el navegador.
+- **Contenido:** proyectos, trabajos, formación y cursos como colecciones tipadas con zod, separadas de los textos de la interfaz.
+- **Textos:** voseo en todo el español, mayúsculas solo al inicio, nombres técnicos corregidos (jQuery, PrimeNG, .NET 5) y traducciones al inglés revisadas.
+
+### Añadido
+
+- Transiciones estilo iOS con el patrón de Iron Fit, Glass UI y Forge UI: un observador compartido, curva expo y títulos palabra por palabra.
+- Formación y cursos en la sección de trayectoria.
+- Fuentes e imágenes optimizadas en el build (WebP con medidas y carga diferida).
 
 ### Corregido
 
-- ESLint/TypeScript: `NavBar` y `MobileMenu` usan `Dispatch<SetStateAction<boolean>>` para el setter del menú; `RevealOnScroll` y `CodeEditor` con tipos más estrictos.
+- Descarga del CV: el archivo se llamaba `CV..pdf` y el enlace apuntaba a `CV.pdf`. Ahora es `lemuel-ayala-cv.pdf`.
+- «Reducir movimiento»: la regla CSS anterior era inválida y el navegador la descartaba.
+- Cambio de tema desde el celular: había dos copias del estado y el menú móvil solo tocaba `body`.
+- Formulario: ya no aparece un botón que salteaba el reCAPTCHA cuando faltaban las claves; ahora tiene etiquetas visibles.
+- Textos en español dentro de la versión en inglés, estado distinto entre idiomas y enlaces de demo equivocados.
+- Años de experiencia distintos según la sección: ahora se calculan desde el primer trabajo.
 
-### Repositorio
+### Eliminado
 
-- `robots.txt` y `sitemap.xml` se generan en `dist/` en el build, no como archivos estáticos en `public/`.
+- framer-motion, i18next, react-i18next, lucide-react, react-icons, react-hot-toast y gh-pages.
+- Pantalla de carga, cursor personalizado, editor de código simulado y componentes sin uso.
 
 ---
 
